@@ -1,0 +1,199 @@
+{
+ "set": "dam_D24",
+ "others": [
+  "data/d1",
+  "data/d1_reserve",
+  "data/d1_dam",
+  "data/d1_dam04",
+  "data/d1_dam12"
+ ],
+ "per_freq": {
+  "40": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.517,
+    59.937
+   ],
+   "ok": true
+  },
+  "60": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.4895,
+    59.951
+   ],
+   "ok": true
+  },
+  "80": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.5355,
+    59.9275
+   ],
+   "ok": true
+  },
+  "100": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.536,
+    59.9335
+   ],
+   "ok": true
+  },
+  "120": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.509999999999998,
+    59.942
+   ],
+   "ok": true
+  },
+  "140": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.4835,
+    59.943
+   ],
+   "ok": true
+  },
+  "160": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.455,
+    59.9525
+   ],
+   "ok": true
+  },
+  "180": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.509999999999998,
+    59.945
+   ],
+   "ok": true
+  },
+  "200": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.5025,
+    59.958
+   ],
+   "ok": true
+  },
+  "220": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.5025,
+    59.9715
+   ],
+   "ok": true
+  },
+  "240": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.489,
+    59.953
+   ],
+   "ok": true
+  },
+  "260": {
+   "n": 161,
+   "stamp_overlap": 0,
+   "md5_overlap": 0,
+   "md5_dup_within": 0,
+   "nonfinite": 0,
+   "T_range": [
+    20.5255,
+    59.947500000000005
+   ],
+   "ok": true
+  }
+ },
+ "ok": true,
+ "same_stamps_all_freqs": true,
+ "hours": 102.71888888888888,
+ "start": "2019-01-08T20:27:41",
+ "end": "2019-01-13T03:10:49",
+ "splits": {
+  "S1_le30_ge35": {
+   "n_tr": 40,
+   "n_te": 101,
+   "n_val": 10,
+   "n_inner": 20
+  },
+  "S2_le35_ge40": {
+   "n_tr": 60,
+   "n_te": 81,
+   "n_val": 16,
+   "n_inner": 34
+  },
+  "S3_le40_ge45": {
+   "n_tr": 80,
+   "n_te": 61,
+   "n_val": 20,
+   "n_inner": 50
+  },
+  "S4_ge40_le35": {
+   "n_tr": 81,
+   "n_te": 60,
+   "n_val": 20,
+   "n_inner": 51
+  },
+  "S5_ge45_le40": {
+   "n_tr": 61,
+   "n_te": 80,
+   "n_val": 16,
+   "n_inner": 35
+  },
+  "S6_ge50_le45": {
+   "n_tr": 41,
+   "n_te": 100,
+   "n_val": 12,
+   "n_inner": 19
+  }
+ }
+}
