@@ -139,19 +139,36 @@ fixed before its run.
 
 Seeds:
 * MF-B-NO: 0, 1, 2 on the main half and 0, 1 on dam_D16;
-* f-VAE: 0, 1, 2;
+* f-VAE: 0, 1, 2 (forced variant: 0);
 * bootstrap: generator seed set in `experiments/analyze.py`.
 
 All other methods are deterministic. The tuning grids are in `configs/search_space.yaml` and in Table S1 of the Supplementary Materials of the
 article.
+
+## Revision 1 (v1.1.0)
+Everything added after the first round of review is recorded in `docs/PROTOCOL.md` (amendments 14-17.1), each before
+its run. Scripts and result files:
+
+| Amendment | What | Scripts | Results |
+|---|---|---|---|
+| 14.1, 14.3 | location-specific correction and warping delay law | `experiments/e14_run.py`, `e14_eval.py`, `r1_rows_eval.py` | `results/e14_*`, `r1_rows_eval.json` |
+| 14.2 | three cycles D04, D12, D24 opened after the claims were recorded | `data_prep/check_new.py`, `experiments/e14b_run.py`, `e14b_eval.py` | `results/e14b_*`, `data_checks_dam_D*.json` |
+| 15, 15.1 | diagnostics of the delay laws, sensitivity, exploratory intercept and leg variants | `experiments/e15_diag.py`, `e15_sens.py`, `e15_eval.py`, `r1_legs_check.py` | `results/e15_*`, `r1_legs_check.json` |
+| 16 | detection on paths crossing the damage; record-level coverage | `experiments/e16_detect.py`, `e16_eval.py` | `results/e16_*` |
+| 17 | SAFE dispersion (`bcs/safe.py`, `tests/test_safe.py`), SAFE windows, f-VAE in its authors' setting, MF-B-NO on more paths | `experiments/e17_*.py` | `results/e17_*` |
+| 17.1 | f-VAE loss scaling corrected (`surrogates/neural.py`, `recon="sum"`); the f-VAE rows of E2n are kept for reference only (`results/e2_neural_FVAE_NOTE.md`) | `experiments/e17_fvae2.py` | `results/e17_fvae2_*` |
+
+The numbers of the revised article are written by `experiments/make_numbers_r1.py` (`paper/numbers_r1.tex`) and
+`experiments/e17_eval.py`; figures of the revision: `figures/fig_diag.py`, `fig_detect.py`, `fig_safe.py`, `fig_data.py`,
+`fig_cost.py`.
 
 ## Citation
 If you use this code, please cite the article (metadata also in `CITATION.cff`):
 ```bibtex
 @article{Mukasheva2026wavepacket,
   author  = {Mukasheva, Togzhan and Zhuzbayev, Serik and Sarsenbay, Magzhan and Mukasheva, Asylzhan and Ilyasova, Meruert},
-  title   = {Bicharacteristic Wave-Packet Registration for Predicting Guided Waves in Composite Plates beyond the
-             Calibrated Temperature Range},
+  title   = {Numerical Modelling and Statistical Extrapolation of Temperature-Dependent Guided Waves in Composite Plates
+             by Wave-Packet Registration},
   journal = {Algorithms},
   year    = {2026}
 }

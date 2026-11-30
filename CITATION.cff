@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the article below."
-title: "Wave-packet registration with bicharacteristic windows: code and results"
-version: "1.0.0"
-date-released: "2026-11-04"
+title: "Wave-packet registration with per-packet delay laws: code and results"
+version: "1.1.0"
+date-released: "2026-11-30"
 license: MIT
 authors:
   - family-names: "Mukasheva"
@@ -28,7 +28,7 @@ authors:
 repository-code: "https://github.com/magzhansaken/wave-packet-registration"
 preferred-citation:
   type: article
-  title: "Bicharacteristic Wave-Packet Registration for Predicting Guided Waves in Composite Plates beyond the Calibrated Temperature Range"
+  title: "Numerical Modelling and Statistical Extrapolation of Temperature-Dependent Guided Waves in Composite Plates by Wave-Packet Registration"
   journal: "Algorithms"
   year: 2026
   authors:
