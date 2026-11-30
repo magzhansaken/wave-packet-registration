@@ -19,6 +19,7 @@ VARIANTS = {"base": {}, "rng025": {"rng_periods": 0.25, "n_c": 26}, "rng060": {"
             "rng100": {"rng_periods": 1.0, "n_c": 101}, "nc21": {"n_c": 21}, "nc81": {"n_c": 81},
             "wf075": {"wf_scale": 0.75}, "wf133": {"wf_scale": 4.0 / 3.0}, "theilsen": {"slope": "ts"}, "leg": {"leg": True}}
 ROWS = {}
+EXTRA = {"icpt": {"intercept": True}, "icpt_leg": {"intercept": True, "leg": True}}   # amendment 15.1 (exploratory)
 
 
 def task(split, fk, set_name):
@@ -42,7 +43,11 @@ def task(split, fk, set_name):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--set", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--freqs", default=",".join(map(str, ogw.FREQS))); ap.add_argument("--workers", type=int, default=1); a = ap.parse_args()
+    ap.add_argument("--freqs", default=",".join(map(str, ogw.FREQS))); ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--variants", default=""); a = ap.parse_args()
+    if a.variants:
+        keep = {"base": {}, **{k: v for k, v in EXTRA.items() if k in a.variants.split(",")}}
+        VARIANTS.clear(); VARIANTS.update(keep)
     from experiments import analyze as A
     if a.set in SETS:
         rows = SETS[a.set]()

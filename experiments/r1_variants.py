@@ -48,14 +48,14 @@ def global_lag(t, S, ref, lo, hi, f, span=1.5, n=301):
 
 
 def br_laws_v(t, S, T, side, fk, packets, kappa, lam=1.0, wf=1.0, tc=None, h=None, rng_periods=0.4, n_c=41,
-              slope="ls", leg=False, diag=None):
+              slope="ls", leg=False, diag=None, intercept=False):
     f = fk * 1e3; tc = 2.5 / f if tc is None else tc
     ie = edge_index(T, side); Tref = T[ie]
     cen, hw, lab = windows_from_packets(t, packets, fk, wf)
     order = np.argsort(-T) if side == "up" else np.argsort(T)
     x = T - Tref; Sxx = float(np.sum(x * x)) + 1e-12
     hh = np.zeros(len(T)) if h is None else np.asarray(h, float) - float(h[ie])
-    slopes = np.zeros(len(cen)); legc = np.zeros(len(cen))
+    slopes = np.zeros(len(cen)); legc = np.zeros(len(cen)); icpt = np.zeros(len(cen))
     if diag is not None:
         pw = np.array([np.sum((S[ie] * np.clip(1 - np.abs(t - c) / hw, 0, None)) ** 2) for c in cen]); pw = pw / max(pw.sum(), 1e-300)
     for j, (c, l) in enumerate(zip(cen, lab)):
@@ -63,7 +63,14 @@ def br_laws_v(t, S, T, side, fk, packets, kappa, lam=1.0, wf=1.0, tc=None, h=Non
         if np.isinf(lam):
             slopes[j] = b0; continue
         lg, js = track_lags_v(t, S, order, ie, c - hw, c + hw, f, rng_periods, n_c)
-        if leg:
+        if intercept:
+            # free intercept (the edge record's own offset is not forced onto the law), optional leg term; prior on the slope
+            cols = [x, np.ones_like(x)] + ([hh] if leg else [])
+            X = np.stack(cols, 1); Pn = np.zeros((X.shape[1], X.shape[1])); Pn[0, 0] = 0.0 if np.isinf(lam) else lam
+            tgt = np.zeros(X.shape[1]); tgt[0] = b0
+            coef = np.linalg.solve(X.T @ X + Pn + 1e-30 * np.eye(X.shape[1]), X.T @ lg + Pn @ tgt)
+            slopes[j] = coef[0]; icpt[j] = coef[1]; legc[j] = coef[2] if leg else 0.0
+        elif leg:
             # weighted least squares on [x, h] with the prior on the slope only
             A = np.array([[Sxx + lam, float(np.sum(x * hh))], [float(np.sum(x * hh)), float(np.sum(hh * hh)) + 1e-12]])
             bvec = np.array([float(np.sum(x * lg)) + lam * b0, float(np.sum(hh * lg))])
@@ -101,7 +108,7 @@ def br_laws_v(t, S, T, side, fk, packets, kappa, lam=1.0, wf=1.0, tc=None, h=Non
     hq_ref = 0.0 if h is None else float(h[ie])
 
     def delta(Tv, hq=None):
-        d = np.interp(t, cen, slopes * (Tv - Tref))
+        d = np.interp(t, cen, slopes * (Tv - Tref) + icpt)
         if leg and hq is not None:
             d = d + np.interp(t, cen, legc * (hq - hq_ref))
         return d
