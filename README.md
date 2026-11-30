@@ -74,6 +74,9 @@ The data are open and are not redistributed here.
 
 Set `RAW_PREFIX` to the folder with the downloaded raw files before slicing.
 
+Two diagnostics of revision 1 (`experiments/r1_legs_check.py`, `experiments/r1_edge_cycle.py`) need both halves of the
+intact plate together: set `D1_FULL` to the `d1` folder written by `slice_ogw1.py` for the intact set (default `data/d1_full`).
+
 ## Reproducing the article
 1. Download OGW #1 and the NASA CFRP data, run the two slicing scripts and the integrity checks.
 2. Run `pytest -q tests`.
