@@ -2,6 +2,7 @@
 """LaTeX macros for the numbers added in revision 1, written from the result files only (no number by hand).
 Output: paper/numbers_r1.tex (input after numbers.tex)."""
 import json, os
+FW = {60: "sixty", 80: "eighty", 100: "hundred"}   # LaTeX command names cannot contain digits
 R = os.path.join(os.path.dirname(__file__), "..", "results")
 J = lambda f: json.load(open(os.path.join(R, f)))
 OUT = os.path.join(os.path.dirname(__file__), "..", "paper", "numbers_r1.tex")
@@ -37,7 +38,7 @@ for s, k in (("main", "Main"), ("reserve", "Res"), ("dam_D16", "Dam")):
         m(f"Num{mk}{k}P", "%.1e" % b["ours_vs"]["p_holm"])
         for f_ in ("60", "80", "100"):
             if f_ in e[s][meth]:
-                m(f"Num{mk}{k}F{f_}", e[s][meth][f_]["ours_vs"]["median_pct"])
+                m(f"Num{mk}{k}F{FW[int(f_)]}", e[s][meth][f_]["ours_vs"]["median_pct"])
     o = e["outside_12paths"][s]
     for g, gk in (("40", "Forty"), ("120_260", "High")):
         for meth, mk in (("dtwl", "Dtw"), ("lsc", "Lsc")):
@@ -74,7 +75,7 @@ if os.path.exists(os.path.join(R, "e14b_eval.json")):
                 m(f"NumNew{ck}{k}", c[cl]["median_pct"]); ci(f"NumNew{ck}{k}Ci", c[cl]["ci_units"]); ci(f"NumNew{ck}{k}Cc", c[cl]["ci_splits"])
                 m(f"NumNew{ck}{k}Nb", f"{c[cl]['wins']}/{c[cl]['n']:,}".replace(",", "{,}")); m(f"NumNew{ck}{k}P", "%.1e" % c[cl].get("p_holm", float("nan")))
                 for f_, v in c[cl]["by_freq"].items():
-                    m(f"NumNew{ck}{k}F{f_}", v)
+                    m(f"NumNew{ck}{k}F{FW[int(f_)]}", v)
         a = c["H14a_vs_stretch"]
         m(f"NumNewErrBss{k}", a["median_base"], 2); m(f"NumNewErrOurs{k}", a["median_ours"], 2)
         d = c["H14d_coverage"]; m(f"NumNewCov{k}", d["min_law"], 3); m(f"NumNewCovConf{k}", d["min_conf"], 3)

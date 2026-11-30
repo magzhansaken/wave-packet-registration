@@ -13,13 +13,19 @@ M = [("copy", "copy", C["muted"], "o"), ("knn", "$k$ nearest", C["muted"], "s"),
      ("bss", "stretch", C["base"], "o"), ("bss_tr", "tracked stretch", C["base"], "s"),
      ("bss_gp", "stretch + GP", C["base"], "^"), ("bss_tr_gp", "tracked stretch + GP", C["base"], "D"),
      ("br", "registration", C["ours"], "s"), ("br_gp", "registration + GP (ours)", C["ours"], "o"),
-     ("mfbno", "MF-B-NO", C["third"], "D"), ("fvae", "f-VAE", C["fourth"], "v")]
+     ("mfbno", "MF-B-NO", C["third"], "D"), ("fvae", "f-VAE", C["fourth"], "v"), ("fvae_forced", "f-VAE, forced", C["fourth"], "^")]
+# revision 1 (amendment 17.1): f-VAE errors from the corrected runs (results/e17_eval.json, E17c2); the forced variant is
+# placed at the CPU time of one f-VAE fit (its weight selection is tuning, as for all methods)
+F2 = json.load(open(os.path.join(R, "e17_eval.json")))["E17c2"]
 ERR = {"mfbno": "mfbno_bss", "fvae": "fvae"}
 def draw(ax, legend=False):
     for m, name, col, mk in M:
-        x = tm["median_cpu_s"][m] + (pre if m in ("br", "br_gp") else 0.0)
+        x = tm["median_cpu_s"]["fvae" if m == "fvae_forced" else m] + (pre if m in ("br", "br_gp") else 0.0)
         for st, fill in (("main", True), ("dam_D16", False)):
-            y = ne[st][ERR[m]]["median"] if m in ERR else ne[st]["median_err_on_units"][m]
+            if m in ("fvae", "fvae_forced"):
+                y = F2["B_" + st]["err_fvae" if m == "fvae" else "err_forced"]["median"]
+            else:
+                y = ne[st][ERR[m]]["median"] if m in ERR else ne[st]["median_err_on_units"][m]
             ax.plot([x], [y], marker=mk, ms=5.5 if m == "br_gp" else 4.5, color=col, mfc=col if fill else "white", mew=1.1,
                     ls="none", zorder=4 if m == "br_gp" else 3, label=name if fill else None)
     ax.set_xscale("log"); ax.set_xlabel("CPU time per unit (s, one thread)"); ax.set_ylabel(r"Median relative $L_2$ error ($-$)")

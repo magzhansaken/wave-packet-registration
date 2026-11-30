@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 3: data. (a) plate with the 12 transducers, all 66 paths, the 12 fixed paths of tuning and ablations, and the path
-of Figure 2; (b) plate temperature against acquisition time for the three sets of D1 (main half, reserve half, dam_D16)
-with the training/test thresholds of splits S1-S6. Temperatures are read from the slices (mean of the two plate sensors).
+of Figure 2; (b) plate temperature of the main half against acquisition time, coloured by the blocks of split S2 (inner
+training part, validation block, gaps, test); dotted: the thresholds of splits S1-S6 (revision 1, reviewer 1). Temperatures are read from the slices (mean of the two plate sensors).
 Numbers for the text: results/fig2_data.json."""
 import glob, json, os, sys
 from datetime import datetime
@@ -48,16 +48,26 @@ ax.set_xlim(-25, 525); ax.set_ylim(-70, 570); ax.set_aspect("equal"); ax.grid(Fa
 ax.set_xlabel("$x$ (mm)"); ax.set_ylabel("$y$ (mm)"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.8, handlelength=1.2, columnspacing=0.8)
 
 ax = axs[1]; panel(ax, "(b)"); info = {}
-for name, root, col, mk in SETS:
+from experiments.e2_run import masks
+for name, root, col, mk in SETS:          # numbers for the text (all three sets); the panel shows one split of the main half
     tt = temps(root); t0 = tt[0][0]
     h = np.array([(t - t0).total_seconds() / 3600 for t, _ in tt]); T = np.array([x for _, x in tt])
-    ax.plot(h, T, mk, color=col, ms=1.8, mew=0, label=name)
     info[name] = {"n": len(T), "T_min": float(T.min()), "T_max": float(T.max()), "hours": float(h.max()),
                   "start": tt[0][0].isoformat(), "end": tt[-1][0].isoformat()}
+    if name == "main half":
+        hm, Tm = h, T
+side, tr, te, val, inner = masks(Tm, "S2_le35_ge40")
+gap = tr & ~val & ~inner; out = ~tr & ~te
+for sel, lab, col, mk in ((inner, "training, inner part", C["ours"], "o"), (gap, "gap (2.5 °C)", C["muted"], "o"),
+                          (val, "validation (outer quarter)", C["fourth"], "s"), (out, "gap (5 °C)", "#cfcec9", "o"),
+                          (te, "test", C["base"], "^")):
+    ax.plot(hm[sel], Tm[sel], mk, color=col, ms=2.0, mew=0, label=lab)
 for thr in (30, 35, 40, 45, 50):
-    ax.axhline(thr, color=C["ink2"], lw=0.5, ls="--")
-ax.set_xlabel("Time from first measurement (h)"); ax.set_ylabel(r"Plate temperature ($^\circ$C)")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.8, markerscale=2, handlelength=0.8, columnspacing=0.8)
+    ax.axhline(thr, color=C["ink2"], lw=0.4, ls=":")
+ax.text(hm.max() * 0.5, 62.5, "split S2: training $\\leq$35 °C, test $\\geq$40 °C", ha="center", fontsize=5.8, color=C["ink2"])
+info["S2_counts"] = {"inner": int(inner.sum()), "gap": int(gap.sum()), "val": int(val.sum()), "test": int(te.sum()), "between": int(out.sum())}
+ax.set_ylim(18, 65); ax.set_xlabel("Time from first measurement (h)"); ax.set_ylabel(r"Plate temperature ($^\circ$C)")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.6, markerscale=2, handlelength=0.8, columnspacing=0.8)
 fig.tight_layout()
 out = os.path.join(os.path.dirname(__file__), "fig2_data.pdf"); fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200)
 info["fixed_paths"] = [int(k) for k in sub]; info["fig1_path"] = i_fig1
