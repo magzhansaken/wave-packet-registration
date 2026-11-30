@@ -16,14 +16,14 @@ a = ax[0, 0]; d = E["diag"]["main"]
 a.semilogy(F, [d[str(f)]["untracked_slip_pct"] for f in F], "-o", color=C["base"], ms=3.5, label="untracked search: lag > ½ period off")
 a.semilogy(F, [max(d[str(f)]["boundary_pct"], 1e-4) for f in F], "-s", color=C["ours"], ms=3.5, label="tracked: lag at range boundary")
 a.set_xlabel("Frequency (kHz)"); a.set_ylabel("Training records (%)"); a.set_ylim(1e-4, 200)
-a.legend(loc="center right", fontsize=6.3); panel(a, "a")
+a.legend(loc="center left", bbox_to_anchor=(0.0, 0.52), fontsize=6.3); panel(a, "a")
 
 # (b) band gain over the strongest stretch against the search range
 b = ax[0, 1]; rng = [0.25, 0.4, 0.6, 1.0]; key = ["rng025", "base", "rng060", "rng100"]
 for s, col, mk, lab in (("main", C["ours"], "o", "main half"), ("reserve", C["base"], "s", "reserve half"), ("dam_D16", C["third"], "^", "D16")):
     o = E["sens"][s]["band"]; y = [o["gain_vs_bss_base_pct"] if k == "base" else o[k]["gain_vs_bss_pct"] for k in key]
     b.plot(rng, y, "-" + mk, color=col, ms=3.5, label=lab)
-b.axhline(0, color=C["ink2"], lw=0.6); b.axvline(0.5, color=C["muted"], lw=0.6, ls="--"); b.text(0.52, -50, "½ period", fontsize=6.5, color=C["ink2"])
+b.axhline(0, color=C["ink2"], lw=0.6); b.axvline(0.5, ymin=0.5, color=C["muted"], lw=0.6, ls="--"); b.text(0.51, -12, "½ period", fontsize=6.5, color=C["ink2"])
 b.set_xlabel("Search range (periods)"); b.set_ylabel("Gain in 60–100 kHz (%)"); b.legend(loc="lower left", fontsize=6.3); panel(b, "b")
 
 # (c) heating minus cooling, as an equivalent temperature offset c / b
@@ -33,7 +33,7 @@ for s, col, mk, lab in (("intact_both_halves", C["ours"], "o", "intact, 2 cycles
     if s in LG:
         y = [LG[s][str(f)]["dT"]["median"] for f in F if str(f) in LG[s]]; c.plot([f for f in F if str(f) in LG[s]], y, "-" + mk, color=col, ms=3, lw=1.0, label=lab)
 c.axhline(0, color=C["ink2"], lw=0.6); c.set_xlabel("Frequency (kHz)"); c.set_ylabel("Heating − cooling (°C equiv.)")
-c.legend(fontsize=6, ncol=2, loc="lower right"); panel(c, "c")
+c.set_ylim(-1.12, 0.05); c.legend(fontsize=6, ncol=3, loc="lower center", columnspacing=0.8, handlelength=1.6); panel(c, "c")
 
 # (d) index of Equation (14) against the exact error of the same single stretch
 dd = ax[1, 1]; rows = [json.loads(l) for l in open(os.path.join(R, "e15_diag_main.jsonl"))]

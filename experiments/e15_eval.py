@@ -86,10 +86,14 @@ def main():
         rows = load(f"e15_diag_{s}.jsonl")
         if rows:
             out["diag"][s] = diag(rows)
+    out["sens_icpt"] = {}
     for s in ("main", "reserve", "dam_D16", "dam_D04", "dam_D12", "dam_D24"):
         rows = load(f"e15_sens_{s}.jsonl")
         if rows:
             out["sens"][s] = sens(rows)
+        rows = load(f"e15b_sens_{s}.jsonl")
+        if rows:
+            out["sens_icpt"][s] = sens(rows)
     if os.path.exists(P("r1_tau_scale.json")):
         out["tau"] = json.load(open(P("r1_tau_scale.json")))
     json.dump(out, open(P("e15_eval.json"), "w"), indent=1)
@@ -100,7 +104,7 @@ def main():
             print(f"  {fk:>3} bnd {e['boundary_pct']:.3f}% win {e['windows_with_boundary_pct']:.1f}% rms {e['rms_res_per_median']:.4f}/{e['rms_res_per_p95']:.3f} "
                   f">half {e['records_res_gt_half_pct']:.3f}% slipU {e['untracked_slip_pct']:.1f}% emix {e['e_mix']:.3f} ex {e['e_exact_beta']:.3f} opt {e['e_exact_opt']:.3f} "
                   f"r {e['corr_emix_exact']:.3f} legs {lg}")
-    for s, o in out["sens"].items():
+    for s, o in list(out["sens"].items()) + [(k + " [15.1]", v) for k, v in out["sens_icpt"].items()]:
         print("SENS", s, "base dev", o["base_reproduces_max_abs_diff"])
         for g in ("band", "40", "high"):
             if g in o:

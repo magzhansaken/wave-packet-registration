@@ -1,0 +1,74 @@
+{
+ "main/S1_le30_ge35": {
+  "edge_cycle": 2,
+  "edge_T": 29.886,
+  "side": "up",
+  "gain_40kHz_pct": 10.694899657776265
+ },
+ "main/S2_le35_ge40": {
+  "edge_cycle": 2,
+  "edge_T": 34.8775,
+  "side": "up",
+  "gain_40kHz_pct": 8.21408387615159
+ },
+ "main/S3_le40_ge45": {
+  "edge_cycle": 2,
+  "edge_T": 39.7475,
+  "side": "up",
+  "gain_40kHz_pct": 6.06569881207239
+ },
+ "main/S4_ge40_le35": {
+  "edge_cycle": 1,
+  "edge_T": 40.047,
+  "side": "down",
+  "gain_40kHz_pct": 17.943626578167677
+ },
+ "main/S5_ge45_le40": {
+  "edge_cycle": 1,
+  "edge_T": 45.031,
+  "side": "down",
+  "gain_40kHz_pct": 8.559099551566081
+ },
+ "main/S6_ge50_le45": {
+  "edge_cycle": 1,
+  "edge_T": 50.0805,
+  "side": "down",
+  "gain_40kHz_pct": 8.17350875771876
+ },
+ "reserve/S1_le30_ge35": {
+  "edge_cycle": 1,
+  "edge_T": 29.779,
+  "side": "up",
+  "gain_40kHz_pct": -89.10720294986507
+ },
+ "reserve/S2_le35_ge40": {
+  "edge_cycle": 1,
+  "edge_T": 34.716499999999996,
+  "side": "up",
+  "gain_40kHz_pct": -54.99237581862133
+ },
+ "reserve/S3_le40_ge45": {
+  "edge_cycle": 1,
+  "edge_T": 39.6455,
+  "side": "up",
+  "gain_40kHz_pct": -26.46110364267847
+ },
+ "reserve/S4_ge40_le35": {
+  "edge_cycle": 2,
+  "edge_T": 40.138999999999996,
+  "side": "down",
+  "gain_40kHz_pct": 13.595828188306564
+ },
+ "reserve/S5_ge45_le40": {
+  "edge_cycle": 2,
+  "edge_T": 45.083,
+  "side": "down",
+  "gain_40kHz_pct": 2.011638349756126
+ },
+ "reserve/S6_ge50_le45": {
+  "edge_cycle": 2,
+  "edge_T": 50.1315,
+  "side": "down",
+  "gain_40kHz_pct": -17.9407916498445
+ }
+}
