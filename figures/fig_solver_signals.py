@@ -10,8 +10,8 @@ from bcs import ogw
 
 R = os.path.join(os.path.dirname(__file__), "..", "results")
 num = json.load(open(os.path.join(R, "e1_numerics.json")))
-fig = plt.figure(figsize=(W_FULL, 3.6))
-gs = fig.add_gridspec(2, 2, height_ratios=[1, 0.6], hspace=0.18, wspace=0.32)
+fig = plt.figure(figsize=(W_FULL, 3.85))
+gs = fig.add_gridspec(2, 2, height_ratios=[1, 0.6], hspace=0.18, wspace=0.32, top=0.86)
 z = np.load(os.path.join(R, "e1_solver_T4_40k.npz")); ts = z["t"]
 D = ogw.load_freq(40); ch = D["channels"]; cold = int(np.argmin(D["T"]))
 for j, (rcv, title) in enumerate(((2, "T4 to T3, 80 mm"), (9, "T4 to T10, 440 mm"))):
@@ -31,7 +31,8 @@ for j, (rcv, title) in enumerate(((2, "T4 to T3, 80 mm"), (9, "T4 to T10, 440 mm
     ax.set_title(title, fontsize=7.5, color=C["ink"], loc="left")
     axr.set_ylim(-1.6, 1.6); axr.set_xlabel(r"Time ($\mu$s)")
     if j == 0:
-        ax.legend(fontsize=6, loc="lower right", borderaxespad=0.2)
+        h, l = ax.get_legend_handles_labels()
+        fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=3, fontsize=6.5, frameon=False, handlelength=1.8, columnspacing=1.6)
 out = os.path.join(os.path.dirname(__file__), "fig3_signals.pdf")
 fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200)
 print(out)

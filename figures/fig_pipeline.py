@@ -15,7 +15,7 @@ def arrow(x0, y0, x1, y1, col=None):
     ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", lw=1.0, color=col or C["ink2"], shrinkA=0, shrinkB=0))
 X = [1, 21, 41, 61, 81]; YT, YB = 29, 5
 box(X[0], YT, "Training block", "records at known\nconditions;\nedge record", C["muted"])
-box(X[0], YB, "Plate model", "bicharacteristic-\nsplitting solver", C["muted"])
+box(X[0], YB, "Plate model", "FSDT group\nvelocities of\nS0 and A0", C["muted"])
 box(X[1], YB, "Packet windows", "ray arrival times\nand mode labels", C["ours"])
 box(X[1], YT, "Delay tracking", "delay of every\nwindow in every\ntraining record", C["ours"])
 box(X[2], YT, "Delay laws", "one linear law in\nthe condition\nper window", C["ours"])
@@ -28,6 +28,7 @@ arrow(X[0] + W + 0.4, y1, X[1] - 0.4, y1); arrow(X[0] + W + 0.4, y2, X[1] - 0.4,
 arrow(X[1] + W / 2, YB + H + 0.4, X[1] + W / 2, YT - 0.4); arrow(X[1] + W + 0.4, y1, X[2] - 0.4, y1)
 arrow(X[2] + W + 0.4, y1, X[3] - 0.4, y1); arrow(X[2] + W + 0.4, y2, X[3] - 0.4, y2)
 arrow(X[2] + W / 2, YT - 0.4, X[2] + W / 2, YB + H + 0.4); arrow(X[3] + W / 2, YT - 0.4, X[3] + W / 2, YB + H + 0.4)
-ax.annotate("", (X[4] + W / 2, 17 + H + 0.4), (X[2] + W / 2 + 3, YT + H + 0.4),
-            arrowprops=dict(arrowstyle="-|>", lw=1.0, color=C["third"], connectionstyle="arc3,rad=-0.25", shrinkA=0, shrinkB=0))
+ym = 48.6; xs = X[2] + W / 2 + 3
+ax.plot([xs, xs, X[4] + W / 2], [YT + H + 0.6, ym, ym], color=C["third"], lw=1.0, solid_capstyle="butt")
+arrow(X[4] + W / 2, ym, X[4] + W / 2, 17 + H + 0.5, C["third"])
 out = os.path.join(os.path.dirname(__file__), "fig1_pipeline.pdf"); fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200); print(out)

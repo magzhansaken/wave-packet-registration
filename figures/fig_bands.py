@@ -38,7 +38,7 @@ for j, (key, name, col, mk, dx) in enumerate(SER):
         for pc in v["bodies"]:
             pc.set_facecolor(col); pc.set_edgecolor(col); pc.set_alpha(0.55)
         v["cmedians"].set_color(C["ink"]); v["cmedians"].set_linewidth(0.9)
-bx.axhline(0, color=C["ink2"], lw=0.7); bx.set_xticks(range(3)); bx.set_xticklabels([b[0] for b in BANDS]); bx.set_xlabel("Band (kHz)")
+bx.axhline(0, color=C["ink2"], lw=0.7); bx.set_xticks(range(3)); bx.set_xticklabels([b[0].replace("–", "–\n") for b in BANDS], fontsize=6.8); bx.set_xlabel("Band (kHz)")
 bx.set_ylabel("Gain per unit (%)"); bx.set_ylim(-62, 62)
 fig.tight_layout()
 out = os.path.join(os.path.dirname(__file__), "fig4_bands.pdf"); fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200); print(out)

@@ -41,10 +41,10 @@ for k, (a, b) in enumerate(ch):
     ax.plot([pa[0], pb[0]], [pa[1], pb[1]], **st)
 for n, (x, y) in enumerate(ogw.XY * 1e3):
     ax.plot(x, y, "o", ms=4, mfc="white", mec=C["ink"], mew=0.8, zorder=5)
-    ax.text(x, y + (42 if y > 250 else -42), f"T{n + 1}", ha="center", va="center", fontsize=6)
+    ax.text(x, y + (58 if y > 250 else -58), f"T{n + 1}", ha="center", va="center", fontsize=6)
 ax.plot([], [], color="#cfcec9", lw=0.8, label="66 paths"); ax.plot([], [], color=C["ours"], lw=0.9, label="12 fixed paths")
 ax.plot([], [], color=C["base"], lw=1.4, label="path of Figure 2")
-ax.set_xlim(-25, 525); ax.set_ylim(-70, 570); ax.set_aspect("equal"); ax.grid(False)
+ax.set_xlim(-25, 525); ax.set_ylim(-80, 580); ax.set_aspect("equal"); ax.grid(False)
 ax.set_xlabel("$x$ (mm)"); ax.set_ylabel("$y$ (mm)"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.8, handlelength=1.2, columnspacing=0.8)
 
 ax = axs[1]; panel(ax, "(b)"); info = {}
@@ -64,9 +64,9 @@ for sel, lab, col, mk in ((inner, "training, inner part", C["ours"], "o"), (gap,
     ax.plot(hm[sel], Tm[sel], mk, color=col, ms=2.0, mew=0, label=lab)
 for thr in (30, 35, 40, 45, 50):
     ax.axhline(thr, color=C["ink2"], lw=0.4, ls=":")
-ax.text(hm.max() * 0.5, 62.5, "split S2: training $\\leq$35 °C, test $\\geq$40 °C", ha="center", fontsize=5.8, color=C["ink2"])
+ax.set_title("split S2: training $\\leq$35 °C, test $\\geq$40 °C", fontsize=6.3, color=C["ink2"], pad=3)
 info["S2_counts"] = {"inner": int(inner.sum()), "gap": int(gap.sum()), "val": int(val.sum()), "test": int(te.sum()), "between": int(out.sum())}
-ax.set_ylim(18, 65); ax.set_xlabel("Time from first measurement (h)"); ax.set_ylabel(r"Plate temperature ($^\circ$C)")
+ax.set_ylim(18, 63); ax.set_xlabel("Time from first measurement (h)"); ax.set_ylabel(r"Plate temperature ($^\circ$C)")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=5.6, markerscale=2, handlelength=0.8, columnspacing=0.8)
 fig.tight_layout()
 out = os.path.join(os.path.dirname(__file__), "fig2_data.pdf"); fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200)
