@@ -129,8 +129,11 @@ class VAE(nn.Module):
         return s.dec(z), mu, lv
 
 
-def fvae_unit(Str, Ttr, Tte, seed=0, epochs=100, batch=20, kl=0.05, lr=5e-3):
-    """Train the f-VAE on the training signals of one unit and decode at the test conditions."""
+def fvae_unit(Str, Ttr, Tte, seed=0, epochs=100, batch=20, kl=0.05, lr=5e-3, recon="sum", gamma=0.0):
+    """Train the f-VAE on the training signals of one unit and decode at the test conditions.
+    recon="sum": reconstruction error summed over the samples (Keras VAE scaling; amendment 17.1). recon="mean" is the
+    collapsed variant used in E2n before the correction. gamma > 0: forced VAE, + gamma * sum_k>1 sigma_k / sigma_1 of
+    the centred latent means of each batch (Junges et al. 2024)."""
     torch.manual_seed(seed); np.random.seed(seed)
     lo, hi = float(Str.min()), float(Str.max()); X = torch.tensor((Str - lo) / (hi - lo), dtype=torch.float32)
     net = VAE(X.shape[1]); opt = torch.optim.Adam(net.parameters(), lr)
@@ -139,9 +142,13 @@ def fvae_unit(Str, Ttr, Tte, seed=0, epochs=100, batch=20, kl=0.05, lr=5e-3):
         for b in range(0, len(X), batch):
             xb = X[perm[b:b + batch]]
             rec, mu, lv = net(xb)
-            rl = ((rec - xb) ** 2).mean(1).mean()                       # keras mse: mean over the signal
+            se = (rec - xb) ** 2
+            rl = (se.sum(1) if recon == "sum" else se.mean(1)).mean()
             kll = (-0.5 * (1 + lv - mu ** 2 - lv.exp())).sum(1).mean() * kl
-            opt.zero_grad(); (rl + kll).backward(); opt.step()
+            loss = rl + kll
+            if gamma > 0 and len(xb) > 2:
+                sv = torch.linalg.svdvals(mu - mu.mean(0, keepdim=True)); loss = loss + gamma * (sv[1:] / (sv[0] + 1e-8)).sum()
+            opt.zero_grad(); loss.backward(); opt.step()
     net.eval()
     with torch.no_grad():
         Z = net.mu(net.enc(X)).numpy()

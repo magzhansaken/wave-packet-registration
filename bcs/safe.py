@@ -113,19 +113,21 @@ class Safe:
             idx = [j for j, l in enumerate(labs) if l == "A"]
         else:
             idx = [j for j, l in enumerate(labs) if l == branch]
+        if not idx:
+            return np.nan, None
         j = idx[0]
         return w[j], V[:, j]
 
     def k_at(self, f, theta, branch):
         """Wave number of a branch at frequency f (Hz) along theta."""
         w0 = 2 * np.pi * f
-        c_guess = {"S0": 6000.0, "SH0": 3000.0, "A0": 800.0}[branch]
-        lo, hi = w0 / (c_guess * 8), w0 / (c_guess / 8)
+        c_guess = {"S0": 5500.0, "SH0": 3000.0, "A0": 1000.0}[branch]
         g = lambda k: self.branch_w(k, theta, branch)[0] - w0
-        ks = np.geomspace(lo, hi, 40); vals = [g(k) for k in ks]
-        for a, b, va, vb in zip(ks[:-1], ks[1:], vals[:-1], vals[1:]):
-            if va <= 0 <= vb or vb <= 0 <= va:
-                return brentq(g, a, b, xtol=1e-10 * a)
+        for span, n in ((3.0, 14), (10.0, 40)):
+            ks = np.geomspace(w0 / (c_guess * span), w0 / (c_guess / span), n); vals = [g(k) for k in ks]
+            for a, b, va, vb in zip(ks[:-1], ks[1:], vals[:-1], vals[1:]):
+                if np.isfinite(va) and np.isfinite(vb) and (va <= 0 <= vb or vb <= 0 <= va):
+                    return brentq(g, a, b, xtol=1e-10 * a)
         raise RuntimeError("no root")
 
     def group(self, f, theta, branch):
@@ -140,7 +142,7 @@ class Safe:
 @functools.lru_cache(maxsize=256)
 def group_curve_safe(f, branch, s=1.0, n_theta=72):
     """|c_g| as a function of the ray angle psi (same format as rays.group_curve)."""
-    S = Safe(s=s); th = np.linspace(0, np.pi, n_theta, endpoint=False)
+    S = Safe(s=s, n_el=1); th = np.linspace(0, np.pi, n_theta, endpoint=False)   # one element per ply: within 0.01% of two or three
     cg = np.array([S.group(f, t, branch)[1] for t in th])
     psi = np.mod(np.arctan2(cg[:, 1], cg[:, 0]), np.pi); mag = np.linalg.norm(cg, axis=1); o = np.argsort(psi)
     psi, mag = psi[o], mag[o]
