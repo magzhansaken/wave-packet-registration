@@ -13,7 +13,7 @@ a = ax[0]; d = E["detection"]["crossing_by_freq"]; F = sorted(int(f) for f in d)
 for m, col, mk, lab in (("oracle", C["muted"], "D", "measured baseline, nearest T"), ("bss_best", C["base"], "s", "strongest stretch"), ("br_gp", C["ours"], "o", "registration")):
     a.plot(F, [d[str(f)][m] for f in F], "-" + mk, color=col, ms=3.2, label=lab)
 a.axhline(0.5, color=C["ink2"], lw=0.6); a.axvspan(60, 100, color=C["muted"], alpha=0.12, lw=0)
-a.set_xlabel("Frequency (kHz)"); a.set_ylabel("Median AUC, local index"); a.set_ylim(0.35, 0.95)
+a.set_xlabel("Frequency (kHz)"); a.set_ylabel("Median AUC"); a.set_ylim(0.35, 0.95)
 a.legend(loc="upper right", fontsize=6.3); panel(a, "(a)")
 
 b = ax[1]; iv = E["intervals"]["all"]
@@ -22,9 +22,9 @@ x = np.arange(len(labs)); w = 0.36
 b.bar(x - w / 2 - 0.01, [iv[k]["pointwise_mean"] for k, _ in labs], w, color=C["ours"], label="share of samples")
 b.bar(x + w / 2 + 0.01, [iv[k]["record_mean"] for k, _ in labs], w, color=C["base"], label="share of whole records")
 b.axhline(0.95, color=C["ink2"], lw=0.6, ls="--")
-b.set_xticks(x); b.set_xticklabels([f"{l}\n({iv[k]['hw_rel_mean']:.2f})" for k, l in labs], fontsize=6.1); b.set_ylim(0, 1.25); b.set_ylabel("Coverage")
+b.set_xticks(x); b.set_xticklabels([f"{l}\n({iv[k]['hw_rel_mean']:.2f})" for k, l in labs], fontsize=6.1); b.set_ylim(0, 1.42); b.set_ylabel("Coverage")
 b.set_xlabel("Band (half-width / RMS of the signal)", fontsize=7)
-b.legend(loc="upper center", fontsize=6.0, ncol=2, frameon=False, columnspacing=0.8, handlelength=1.0, bbox_to_anchor=(0.5, 1.0)); b.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0]); panel(b, "(b)")
+b.legend(loc="upper left", fontsize=6.0, ncol=1, frameon=False, handlelength=1.0, borderaxespad=0.3, labelspacing=0.3); b.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0]); panel(b, "(b)")
 fig.tight_layout(w_pad=1.4)
 for ext in ("pdf", "png"):
     fig.savefig(os.path.join(os.path.dirname(__file__), f"fig_detect.{ext}"), dpi=600 if ext == "png" else None)

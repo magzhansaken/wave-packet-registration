@@ -27,7 +27,7 @@ def temps(root, fk=40):
 
 ch = ogw.load_freq(40, max_files=1)["channels"]; sub = subset_paths(ch); L, _ = ogw.path_geometry(ch)
 i_fig1 = int(np.argsort(np.abs(L - np.median(L)))[0])
-fig, axs = plt.subplots(1, 2, figsize=(W_FULL, 2.6), gridspec_kw={"width_ratios": [1, 1.35]})
+fig, axs = plt.subplots(1, 2, figsize=(W_FULL, 2.8), gridspec_kw={"width_ratios": [1, 1.35]})
 ax = axs[0]; panel(ax, "(a)")
 ax.add_patch(plt.Rectangle((0, 0), 500, 500, fill=False, ec=C["ink2"], lw=0.8))
 for k, (a, b) in enumerate(ch):
@@ -41,7 +41,7 @@ for k, (a, b) in enumerate(ch):
     ax.plot([pa[0], pb[0]], [pa[1], pb[1]], **st)
 for n, (x, y) in enumerate(ogw.XY * 1e3):
     ax.plot(x, y, "o", ms=4, mfc="white", mec=C["ink"], mew=0.8, zorder=5)
-    ax.text(x, y + (58 if y > 250 else -58), f"T{n + 1}", ha="center", va="center", fontsize=6)
+    ax.text(x, y + (58 if y > 250 else -58), f"T{n + 1}", ha="center", va="center", fontsize=5.6)
 ax.plot([], [], color="#cfcec9", lw=0.8, label="66 paths"); ax.plot([], [], color=C["ours"], lw=0.9, label="12 fixed paths")
 ax.plot([], [], color=C["base"], lw=1.4, label="path of Figure 2")
 ax.set_xlim(-25, 525); ax.set_ylim(-80, 580); ax.set_aspect("equal"); ax.grid(False)

@@ -63,7 +63,7 @@ for j, col in zip(pick, cols):
     print(f"window {cen[j]*1e6:.0f} us ({lab[j]}): slope {b*1e9:.1f} ns/C"); SL.append({"c_us": float(cen[j] * 1e6), "label": lab[j], "slope_ns_per_C": b * 1e9})
 ax.axvline(0, color=C["ink2"], lw=0.6); ax.axvspan(T[te].min() - Te, (T[te] - Te).max(), color=C["grid"], alpha=0.5, lw=0)
 ax.set_xlabel(r"$\theta-\theta_e$ ($^\circ$C)"); ax.set_ylabel(r"Delay ($\mu$s)")
-ax.legend(loc="upper left", fontsize=6, handlelength=1.2)
+ax.legend(loc="lower right", fontsize=6, handlelength=1.2, framealpha=1.0, edgecolor=C["grid"])
 fig.subplots_adjust(left=0.09, right=0.985, bottom=0.16, top=0.88)
 out = os.path.join(os.path.dirname(__file__), "fig1_registration.pdf"); fig.savefig(out); fig.savefig(out.replace(".pdf", ".png"), dpi=200)
 print(out, "path", i, "L", round(float(L[i]), 3), "edge T", round(float(Te), 2), "n_train", int(tr.sum()), "n_test", int(te.sum()), "windows", len(cen))

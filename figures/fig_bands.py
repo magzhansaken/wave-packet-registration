@@ -20,7 +20,7 @@ for key, name, col, mk, dx in SER:
     x = np.array(fs) + dx
     ax.errorbar(x, m, yerr=[m - lo, hi - m], fmt=mk, color=col, ms=3.8, lw=0.9, capsize=1.5, label=name, zorder=3)
 ax.set_xticks(range(40, 261, 20)); ax.set_xlim(28, 272); ax.set_ylim(-28, 37)
-ax.set_xlabel("Frequency (kHz)"); ax.set_ylabel("Median gain over strongest stretch (%)")
+ax.set_xlabel("Frequency (kHz)"); ax.set_ylabel("Median gain over\nstrongest stretch (%)")
 ax.legend(loc="upper right", fontsize=6.5, ncol=1, handlelength=1.0)
 panel(ax, "(a)"); panel(bx, "(b)")
 # (b): distribution of the per-unit gain by band (violin), same units and baseline as Table 4

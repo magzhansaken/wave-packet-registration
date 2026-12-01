@@ -16,8 +16,8 @@ a = ax[0, 0]; d = E["diag"]["main"]
 a.semilogy(F, [d[str(f)]["untracked_slip_pct"] for f in F], "-o", color=C["base"], ms=3.5, label="untracked search: lag > ½ period off")
 bp = [d[str(f)]["boundary_pct"] for f in F]
 a.semilogy([f for f, v in zip(F, bp) if v > 0], [v for v in bp if v > 0], "-s", color=C["ours"], ms=3.5, label="tracked: lag at range boundary")
-a.plot([f for f, v in zip(F, bp) if v == 0], [1.3e-4] * sum(v == 0 for v in bp), "s", mfc="white", mec=C["ours"], ms=3.5, label="tracked: none at the boundary")
-a.set_xlabel("Frequency (kHz)"); a.set_ylabel("Training records (%)"); a.set_ylim(1e-4, 3e4)
+a.plot([f for f, v in zip(F, bp) if v == 0], [1.0e-4] * sum(v == 0 for v in bp), "s", mfc="white", mec=C["ours"], ms=3.5, label="tracked: none at the boundary")
+a.set_xlabel("Frequency (kHz)"); a.set_ylabel("Training records (%)"); a.set_ylim(2.5e-5, 1e6)
 a.legend(loc="upper center", fontsize=5.9, borderaxespad=0.2, handlelength=1.5); panel(a, "(a)")
 
 # (b) band gain over the strongest stretch against the search range
